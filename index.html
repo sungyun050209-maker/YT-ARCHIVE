@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YT ARCHIVE — 90s Visual & Texture Archive</title>
+  <style>
+    :root {
+      --bg: #080707;
+      --surface: #0f0d0d;
+      --ink: #e8e2d9;
+      --muted: #9a9187;
+      --crimson: #6b141a;
+      --line: rgba(232, 226, 217, 0.16);
+      --line-strong: rgba(232, 226, 217, 0.34);
+      --scratch-opacity: 0.34;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .film-overlay {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      opacity: var(--scratch-opacity);
+      mix-blend-mode: screen;
+      background-image:
+        repeating-linear-gradient(
+          90deg,
+          transparent 0px,
+          transparent 37px,
+          rgba(232, 226, 217, 0.08) 38px,
+          transparent 39px
+        ),
+        repeating-linear-gradient(
+          92deg,
+          transparent 0px,
+          transparent 113px,
+          rgba(232, 226, 217, 0.14) 114px,
+          transparent 115px
+        ),
+        radial-gradient(rgba(232, 226, 217, 0.16) 0.6px, transparent 0.6px);
+      background-size: 100% 100%, 100% 100%, 4px 4px;
+    }
+
+    .vignette-overlay {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 89;
+      background: radial-gradient(
+        circle at 50% 35%,
+        rgba(107, 20, 26, 0.09) 0%,
+        rgba(8, 7, 7, 0.45) 68%,
+        rgba(4, 3, 3, 0.88) 100%
+      );
+    }
+
+    .marquee-bar {
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 7px 0;
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      gap: 48px;
+      animation: marquee 28s linear infinite;
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 14px 18px;
+      background: rgba(8, 7, 7, 0.9);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand-mark {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+      justify-self: start;
+    }
+
+    .header-nav {
+      display: flex;
+      gap: 20px;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .header-nav a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .header-nav a:hover {
+      color: var(--ink);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      justify-self: end;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      padding: 5px 10px;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--line-strong);
+      background: rgba(232, 226, 217, 0.05);
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    .hero {
+      padding: 28px 0 40px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .cover-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      max-height: 640px;
+      margin: 0 auto;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .cover-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: contrast(1.12) brightness(0.92);
+    }
+
+    .cover-placeholder {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 24px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .cover-placeholder strong {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .cover-placeholder span {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+    }
+
+    .section {
+      padding: 44px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 24px;
+      gap: 12px;
+    }
+
+    .section-title {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .section-sub {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+
+    .archive-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px 18px;
+    }
+
+    @media (max-width: 680px) {
+      .header-nav {
+        display: none;
+      }
+      .archive-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+    }
+
+    .plate-card {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .plate-media {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      border-bottom: 1px solid var(--line);
+      background: #0b0909;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .plate-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: contrast(1.08) brightness(0.95);
+    }
+
+    .plate-empty {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+    }
+
+    .plate-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .plate-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .inline-input,
+    .inline-textarea,
+    .composer-input {
+      width: 100%;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+      line-height: 1.5;
+      padding: 4px 6px;
+      border-radius: 0;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .inline-input:hover,
+    .inline-textarea:hover,
+    .composer-input:hover {
+      border-color: var(--line);
+    }
+
+    .inline-input:focus,
+    .inline-textarea:focus,
+    .composer-input:focus {
+      outline: none;
+      border-color: var(--line-strong);
+      background: rgba(232, 226, 217, 0.03);
+    }
+
+    .plate-title-input {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .plate-season-input {
+      width: 110px;
+      text-align: right;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .inline-textarea {
+      resize: vertical;
+      min-height: 76px;
+      color: rgba(232, 226, 217, 0.86);
+    }
+
+    .plate-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+      margin-top: auto;
+      gap: 8px;
+    }
+
+    .add-slot-wrap {
+      margin-top: 24px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 720px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .about-box {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 18px;
+    }
+
+    .about-label {
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .about-textarea {
+      min-height: 160px;
+      font-size: 13px;
+    }
+
+    .composer-card {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 16px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .composer-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .composer-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .composer-input {
+      border-color: var(--line);
+      padding: 8px 10px;
+    }
+
+    .community-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .post-item {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 92px 1fr auto;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 560px) {
+      .post-item {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .post-thumb {
+      width: 92px;
+      height: 112px;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      display: block;
+    }
+
+    .post-meta {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .post-text {
+      font-size: 13px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .site-footer {
+      padding: 36px 0 52px;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(5, 4, 4, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg);
+      border: 1px solid var(--line-strong);
+      padding: 20px;
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .modal-img {
+      width: 100%;
+      max-height: 55vh;
+      object-fit: contain;
+      background: #050404;
+      border: 1px solid var(--line);
+      margin-bottom: 14px;
+    }
+
+    .status-note {
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .accent-dot {
+      color: #b4323b;
+    }
+  </style>
+</head>
+<body>
+  <div class="vignette-overlay"></div>
+  <div class="film-overlay" id="filmOverlay"></div>
+
+  <div class="marquee-bar">
+    <div class="marquee-track">
+      <span>YT ARCHIVE — 90S DARK &amp; DECADENT VISUAL PORTFOLIO</span>
+      <span>SCRATCH · VELVET · BEADING · SHADOW · SILHOUETTE</span>
+      <span>CLICK ANY IMAGE TO UPLOAD OR INSPECT · AUTO-SAVED IN BROWSER</span>
+      <span>YT ARCHIVE — 90S DARK &amp; DECADENT VISUAL PORTFOLIO</span>
+      <span>SCRATCH · VELVET · BEADING · SHADOW · SILHOUETTE</span>
+      <span>CLICK ANY IMAGE TO UPLOAD OR INSPECT · AUTO-SAVED IN BROWSER</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <a href="#top" class="brand-mark">YT ARCHIVE</a>
+
+    <nav class="header-nav">
+      <a href="#archive">Archive</a>
+      <a href="#about">About</a>
+      <a href="#community">Community</a>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="btn-ghost" id="scratchToggle">Scratch: Med</button>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <section class="hero">
+      <div class="hero-meta">
+        <span>ISSUE 01 / DECADENCE &amp; GRAIN</span>
+        <span class="status-note" id="saveStatus">Saved Locally</span>
+      </div>
+
+      <div class="cover-frame" id="coverFrame" title="Click to upload or replace cover photo">
+        <div class="cover-placeholder" id="coverPlaceholder">
+          <strong>Cover Reference Frame</strong>
+          <span>Tap or drop an inspiration image here</span>
+        </div>
+        <img id="coverImage" alt="YT ARCHIVE Cover" style="display: none;" />
+      </div>
+      <input type="file" id="coverInput" accept="image/*" hidden />
+
+      <div style="margin-top: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+        <input
+          type="text"
+          class="inline-input"
+          id="coverCaption"
+          placeholder="Cover note — location, film stock, mood, or runway reference..."
+          style="color: var(--muted); font-size: 11px; letter-spacing: 0.06em;"
+        />
+        <button type="button" class="btn-ghost" id="coverUploadBtn">Upload Cover</button>
+      </div>
+    </section>
+
+    <section class="section" id="archive">
+      <div class="section-head">
+        <h1 class="section-title">01. Inspiration &amp; Archive</h1>
+        <span class="section-sub" id="plateCount">00 Plates</span>
+      </div>
+
+      <div class="archive-grid" id="archiveGrid"></div>
+
+      <div class="add-slot-wrap">
+        <button type="button" class="btn-ghost" id="addSlotBtn">+ Add Inspiration Slot</button>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="section-head">
+        <h2 class="section-title">02. About YT Archive</h2>
+        <span class="section-sub">Brand Manifesto &amp; Notes</span>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-box">
+          <label class="about-label" for="aboutStatement">Brand Statement</label>
+          <textarea
+            class="inline-textarea about-textarea"
+            id="aboutStatement"
+            placeholder="Write the core concept, atmosphere, and aesthetic direction of YT ARCHIVE..."
+          ></textarea>
+        </div>
+
+        <div class="about-box">
+          <label class="about-label" for="aboutCodes">Texture, Silhouette &amp; Direction</label>
+          <textarea
+            class="inline-textarea about-textarea"
+            id="aboutCodes"
+            placeholder="Note fabrics, distress, tailoring, lighting, or future collection direction..."
+          ></textarea>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="community">
+      <div class="section-head">
+        <h2 class="section-title">03. Community</h2>
+        <span class="section-sub" id="postCount">00 Entries</span>
+      </div>
+
+      <form class="composer-card" id="communityForm">
+        <div class="composer-row">
+          <input
+            type="text"
+            class="composer-input"
+            id="postAuthor"
+            placeholder="Name / Handle"
+            maxlength="40"
+          />
+          <input
+            type="text"
+            class="composer-input"
+            id="postTag"
+            placeholder="Tag (e.g. 90s Runway, Grain, Styling)"
+            maxlength="40"
+          />
+        </div>
+
+        <textarea
+          class="inline-textarea composer-input"
+          id="postBody"
+          placeholder="Leave a note, reference thought, or comment..."
+          required
+        ></textarea>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <button type="button" class="btn-ghost" id="postPhotoBtn">+ Attach Photo</button>
+            <span class="status-note" id="postPhotoName">No photo</span>
+            <input type="file" id="postPhotoInput" accept="image/*" hidden />
+          </div>
+          <button type="submit" class="btn-ghost" style="border-color: var(--line-strong);">Post Entry</button>
+        </div>
+      </form>
+
+      <div class="community-list" id="communityList"></div>
+    </section>
+
+    <footer class="site-footer">
+      <div>YT ARCHIVE <span class="accent-dot">/</span> 90s DARK &amp; DECADENT PORTFOLIO</div>
+      <div>ALL RIGHTS RESERVED · YT ARCHIVE</div>
+    </footer>
+  </main>
+
+  <div class="modal-backdrop" id="inspectorModal" aria-hidden="true">
+    <div class="modal-panel">
+      <div class="modal-top">
+        <span id="modalCode">REF. 001</span>
+        <button type="button" class="btn-ghost" id="closeModalBtn">Close</button>
+      </div>
+      <img id="modalImage" class="modal-img" alt="Expanded Archive Plate" style="display: none;" />
+      <input type="text" class="inline-input plate-title-input" id="modalTitle" placeholder="Title" style="margin-bottom: 8px;" />
+      <textarea class="inline-textarea" id="modalNotes" placeholder="Detailed inspiration notes..."></textarea>
+    </div>
+  </div>
+
+  <script>
+    const CUSTOM_COPY = {
+      coverCaption: "90s crimson stair, vintage rug, heavy grain & shadowed tailoring",
+      aboutStatement:
+        "YT ARCHIVE is a visual study of 1990s nocturnal decadence—where worn velvet, shadowed stairs, and raw scratches hold more tension than polish.",
+      aboutCodes:
+        "Scratched film grain, deep crimson undertones, and relaxed tailoring shaped by memory, friction, and quiet rebellion.",
+      plates: [
+        {
+          id: "plate-1",
+          code: "REF. 001",
+          title: "Crimson Stair & Knit",
+          season: "90S REF",
+          notes: "Shadowed runway stairs, worn rug grain, and raw 90s proportion.",
+          image: "https://sungyun050209-maker.github.io/YT-ARCHIVE/IMG_1184.jpeg"
+        },
+        {
+          id: "plate-2",
+          code: "REF. 002",
+          title: "Beaded Knit & Wide Wool",
+          season: "90S REF",
+          notes: "Dim stage light catching surface texture over heavy dark trousers.",
+          image: "https://sungyun050209-maker.github.io/YT-ARCHIVE/IMG_1189.jpeg"
+        },
+        {
+          id: "plate-3",
+          code: "REF. 003",
+          title: "Surface Scratches",
+          season: "TEXTURE",
+          notes: "Fine vertical abrasions, dust, and raw analog emulsion marks.",
+          image: "https://sungyun050209-maker.github.io/YT-ARCHIVE/IMG_1187.jpeg"
+        },
+        {
+          id: "plate-4",
+          code: "REF. 004",
+          title: "Dark Tailoring",
+          season: "SILHOUETTE",
+          notes: "Wide trousers, structured shoulders, and heavy dark wool drape.",
+          image: ""
+        }
+      ],
+      introPost: {
+        id: "post-1",
+        author: "YT",
+        tag: "MANIFESTO",
+        text: "Archive initialized. Drop raw 90s visual references, textures, and notes here.",
+        image: "",
+        createdAt: "ISSUE 01"
+      }
+    };
+
+    const DB_NAME = "YTArchiveDB_v1";
+    const STORE_NAME = "archiveState";
+
+    const DEFAULT_STATE = {
+      coverImage: "",
+      coverCaption: CUSTOM_COPY.coverCaption,
+      aboutStatement: CUSTOM_COPY.aboutStatement,
+      aboutCodes: CUSTOM_COPY.aboutCodes,
+      plates: CUSTOM_COPY.plates,
+      posts: [CUSTOM_COPY.introPost]
+    };
+
+    let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let pendingPostImage = "";
+    let activeModalPlateId = null;
+    const scratchLevels = [
+      { label: "Scratch: Low", value: "0.14" },
+      { label: "Scratch: Med", value: "0.34" },
+      { label: "Scratch: Raw", value: "0.58" }
+    ];
+    let scratchIndex = 1;
+
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function loadStateFromDB() {
+      try {
+        const db = await openDB();
+        const tx = db.transaction(STORE_NAME, "readonly");
+        const store = tx.objectStore(STORE_NAME);
+        const saved = await new Promise((resolve, reject) => {
+          const r = store.get("main");
+          r.onsuccess = () => resolve(r.result);
+          r.onerror = () => reject(r.error);
+        });
+        if (saved && typeof saved === "object") {
+          const fallback = JSON.parse(JSON.stringify(DEFAULT_STATE));
+          state = {
+            ...fallback,
+            ...saved,
+            plates: Array.isArray(saved.plates) ? saved.plates : fallback.plates,
+            posts: Array.isArray(saved.posts) ? saved.posts : fallback.posts
+          };
+        }
+      } catch (err) {
+        console.warn("IndexedDB unavailable, using memory state:", err);
+      }
+    }
+
+    async function saveStateToDB() {
+      const statusEl = document.getElementById("saveStatus");
+      statusEl.textContent = "Saving...";
+      try {
+        const db = await openDB();
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        tx.objectStore(STORE_NAME).put(state, "main");
+        await new Promise((resolve, reject) => {
+          tx.oncomplete = resolve;
+          tx.onerror = () => reject(tx.error);
+        });
+        statusEl.textContent = "Saved Locally";
+      } catch (err) {
+        statusEl.textContent = "Session Only";
+      }
+    }
+
+    function readFileAsDataURL(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderCover() {
+      const img = document.getElementById("coverImage");
+      const ph = document.getElementById("coverPlaceholder");
+      const cap = document.getElementById("coverCaption");
+      cap.value = state.coverCaption || "";
+
+      if (state.coverImage) {
+        img.src = state.coverImage;
+        img.style.display = "block";
+        ph.style.display = "none";
+      } else {
+        img.removeAttribute("src");
+        img.style.display = "none";
+        ph.style.display = "flex";
+      }
+    }
+
+    function renderPlates() {
+      const grid = document.getElementById("archiveGrid");
+      const countEl = document.getElementById("plateCount");
+      countEl.textContent = `${String(state.plates.length).padStart(2, "0")} Plates`;
+
+      grid.innerHTML = "";
+
+      state.plates.forEach((plate, idx) => {
+        plate.code = `REF. ${String(idx + 1).padStart(3, "0")}`;
+
+        const card = document.createElement("article");
+        card.className = "plate-card";
+
+        const media = document.createElement("div");
+        media.className = "plate-media";
+
+        const fileInput = document.createElement("input");
+        fileInput.type = "file";
+        fileInput.accept = "image/*";
+        fileInput.hidden = true;
+
+        if (plate.image) {
+          const img = document.createElement("img");
+          img.src = plate.image;
+          img.alt = plate.title || plate.code;
+          media.appendChild(img);
+          media.addEventListener("click", () => openModal(plate.id));
+        } else {
+          const empty = document.createElement("div");
+          empty.className = "plate-empty";
+          empty.innerHTML = `<strong>${plate.code}</strong><span>Tap or drop inspiration photo</span>`;
+          media.appendChild(empty);
+          media.addEventListener("click", () => fileInput.click());
+        }
+
+        media.addEventListener("dragover", (e) => {
+          e.preventDefault();
+          media.style.outline = "1px solid var(--line-strong)";
+        });
+        media.addEventListener("dragleave", () => {
+          media.style.outline = "none";
+        });
+        media.addEventListener("drop", async (e) => {
+          e.preventDefault();
+          media.style.outline = "none";
+          const file = e.dataTransfer?.files?.[0];
+          if (file && file.type.startsWith("image/")) {
+            plate.image = await readFileAsDataURL(file);
+            await saveStateToDB();
+            renderPlates();
+          }
+        });
+
+        fileInput.addEventListener("change", async () => {
+          const file = fileInput.files?.[0];
+          if (file) {
+            plate.image = await readFileAsDataURL(file);
+            await saveStateToDB();
+            renderPlates();
+          }
+        });
+
+        const body = document.createElement("div");
+        body.className = "plate-body";
+
+        const topRow = document.createElement("div");
+        topRow.className = "plate-top-row";
+
+        const codeSpan = document.createElement("span");
+        codeSpan.textContent = plate.code;
+
+        const seasonInput = document.createElement("input");
+        seasonInput.type = "text";
+        seasonInput.className = "inline-input plate-season-input";
+        seasonInput.value = plate.season || "";
+        seasonInput.placeholder = "TAG / ERA";
+        seasonInput.addEventListener("input", () => {
+          plate.season = seasonInput.value;
+          saveStateToDB();
+        });
+
+        topRow.append(codeSpan, seasonInput);
+
+        const titleInput = document.createElement("input");
+        titleInput.type = "text";
+        titleInput.className = "inline-input plate-title-input";
+        titleInput.value = plate.title || "";
+        titleInput.placeholder = "Untitled Reference";
+        titleInput.addEventListener("input", () => {
+          plate.title = titleInput.value;
+          saveStateToDB();
+        });
+
+        const notesArea = document.createElement("textarea");
+        notesArea.className = "inline-textarea";
+        notesArea.value = plate.notes || "";
+        notesArea.placeholder = "Write inspiration notes, texture details, or styling thoughts...";
+        notesArea.addEventListener("input", () => {
+          plate.notes = notesArea.value;
+          saveStateToDB();
+        });
+
+        const actions = document.createElement("div");
+        actions.className = "plate-actions";
+
+        const leftBtns = document.createElement("div");
+        leftBtns.style.display = "flex";
+        leftBtns.style.gap = "6px";
+
+        const uploadBtn = document.createElement("button");
+        uploadBtn.type = "button";
+        uploadBtn.className = "btn-ghost";
+        uploadBtn.textContent = plate.image ? "Replace" : "Upload";
+        uploadBtn.addEventListener("click", () => fileInput.click());
+
+        const viewBtn = document.createElement("button");
+        viewBtn.type = "button";
+        viewBtn.className = "btn-ghost";
+        viewBtn.textContent = "Inspect";
+        viewBtn.addEventListener("click", () => openModal(plate.id));
+
+        leftBtns.append(uploadBtn, viewBtn);
+
+        const removeBtn = document.createElement("button");
+        removeBtn.type = "button";
+        removeBtn.className = "btn-ghost";
+        removeBtn.textContent = "Remove";
+        removeBtn.addEventListener("click", async () => {
+          state.plates = state.plates.filter((p) => p.id !== plate.id);
+          await saveStateToDB();
+          renderPlates();
+        });
+
+        actions.append(leftBtns, removeBtn);
+        body.append(topRow, titleInput, notesArea, actions, fileInput);
+        card.append(media, body);
+        grid.appendChild(card);
+      });
+    }
+
+    function renderAbout() {
+      document.getElementById("aboutStatement").value = state.aboutStatement || "";
+      document.getElementById("aboutCodes").value = state.aboutCodes || "";
+    }
+
+    function renderCommunity() {
+      const list = document.getElementById("communityList");
+      const countEl = document.getElementById("postCount");
+      countEl.textContent = `${String(state.posts.length).padStart(2, "0")} Entries`;
+      list.innerHTML = "";
+
+      state.posts.forEach((post) => {
+        const item = document.createElement("article");
+        item.className = "post-item";
+
+        if (post.image) {
+          const img = document.createElement("img");
+          img.src = post.image;
+          img.alt = post.author || "Entry image";
+          img.className = "post-thumb";
+          item.appendChild(img);
+        } else {
+          const spacer = document.createElement("div");
+          spacer.style.fontSize = "10px";
+          spacer.style.color = "var(--muted)";
+          spacer.style.letterSpacing = "0.12em";
+          spacer.textContent = "TEXT ONLY";
+          item.appendChild(spacer);
+        }
+
+        const content = document.createElement("div");
+        const meta = document.createElement("div");
+        meta.className = "post-meta";
+        meta.textContent = `${post.author || "ANON"} · ${post.tag || "NOTE"} · ${post.createdAt || ""}`;
+
+        const text = document.createElement("p");
+        text.className = "post-text";
+        text.textContent = post.text;
+
+        content.append(meta, text);
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "btn-ghost";
+        delBtn.textContent = "Delete";
+        delBtn.addEventListener("click", async () => {
+          state.posts = state.posts.filter((p) => p.id !== post.id);
+          await saveStateToDB();
+          renderCommunity();
+        });
+
+        item.append(content, delBtn);
+        list.appendChild(item);
+      });
+    }
+
+    function openModal(plateId) {
+      const plate = state.plates.find((p) => p.id === plateId);
+      if (!plate) return;
+      activeModalPlateId = plateId;
+
+      document.getElementById("modalCode").textContent = plate.code;
+      const modalImg = document.getElementById("modalImage");
+      if (plate.image) {
+        modalImg.src = plate.image;
+        modalImg.style.display = "block";
+      } else {
+        modalImg.removeAttribute("src");
+        modalImg.style.display = "none";
+      }
+
+      const titleInput = document.getElementById("modalTitle");
+      const notesArea = document.getElementById("modalNotes");
+      titleInput.value = plate.title || "";
+      notesArea.value = plate.notes || "";
+
+      titleInput.oninput = () => {
+        plate.title = titleInput.value;
+        saveStateToDB();
+        renderPlates();
+      };
+      notesArea.oninput = () => {
+        plate.notes = notesArea.value;
+        saveStateToDB();
+        renderPlates();
+      };
+
+      document.getElementById("inspectorModal").classList.add("open");
+    }
+
+    function closeModal() {
+      activeModalPlateId = null;
+      document.getElementById("inspectorModal").classList.remove("open");
+    }
+
+    function bindEvents() {
+      const scratchBtn = document.getElementById("scratchToggle");
+      scratchBtn.addEventListener("click", () => {
+        scratchIndex = (scratchIndex + 1) % scratchLevels.length;
+        const current = scratchLevels[scratchIndex];
+        document.documentElement.style.setProperty("--scratch-opacity", current.value);
+        scratchBtn.textContent = current.label;
+      });
+
+      const coverInput = document.getElementById("coverInput");
+      document.getElementById("coverFrame").addEventListener("click", () => coverInput.click());
+      document.getElementById("coverUploadBtn").addEventListener("click", () => coverInput.click());
+      coverInput.addEventListener("change", async () => {
+        const file = coverInput.files?.[0];
+        if (file) {
+          state.coverImage = await readFileAsDataURL(file);
+          await saveStateToDB();
+          renderCover();
+        }
+      });
+
+      const coverCaption = document.getElementById("coverCaption");
+      coverCaption.addEventListener("input", () => {
+        state.coverCaption = coverCaption.value;
+        saveStateToDB();
+      });
+
+      document.getElementById("addSlotBtn").addEventListener("click", async () => {
+        state.plates.push({
+          id: `plate-${Date.now()}`,
+          code: `REF. ${String(state.plates.length + 1).padStart(3, "0")}`,
+          title: "",
+          season: "90S REF",
+          notes: "",
+          image: ""
+        });
+        await saveStateToDB();
+        renderPlates();
+      });
+
+      document.getElementById("aboutStatement").addEventListener("input", (e) => {
+        state.aboutStatement = e.target.value;
+        saveStateToDB();
+      });
+
+      document.getElementById("aboutCodes").addEventListener("input", (e) => {
+        state.aboutCodes = e.target.value;
+        saveStateToDB();
+      });
+
+      const postPhotoInput = document.getElementById("postPhotoInput");
+      const postPhotoName = document.getElementById("postPhotoName");
+      document.getElementById("postPhotoBtn").addEventListener("click", () => postPhotoInput.click());
+      postPhotoInput.addEventListener("change", async () => {
+        const file = postPhotoInput.files?.[0];
+        if (file) {
+          pendingPostImage = await readFileAsDataURL(file);
+          postPhotoName.textContent = file.name;
+        }
+      });
+
+      document.getElementById("communityForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const bodyEl = document.getElementById("postBody");
+        const authorEl = document.getElementById("postAuthor");
+        const tagEl = document.getElementById("postTag");
+        const text = bodyEl.value.trim();
+        if (!text) return;
+
+        const now = new Date();
+        const dateLabel = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, "0")}.${String(now.getDate()).padStart(2, "0")}`;
+
+        state.posts.unshift({
+          id: `post-${Date.now()}`,
+          author: authorEl.value.trim() || "ANON",
+          tag: tagEl.value.trim() || "NOTE",
+          text,
+          image: pendingPostImage,
+          createdAt: dateLabel
+        });
+
+        bodyEl.value = "";
+        pendingPostImage = "";
+        postPhotoInput.value = "";
+        postPhotoName.textContent = "No photo";
+
+        await saveStateToDB();
+        renderCommunity();
+      });
+
+      document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+      document.getElementById("inspectorModal").addEventListener("click", (e) => {
+        if (e.target.id === "inspectorModal") closeModal();
+      });
+    }
+
+    (async function init() {
+      await loadStateFromDB();
+      bindEvents();
+      renderCover();
+      renderPlates();
+      renderAbout();
+      renderCommunity();
+    })();
+  </script>
+</body>
+</html>
